@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    
+    <linearGradient id="mbExactGrad" x1="0%" y1="15%" x2="20%" y2="85%">
+      <stop offset="0%" stop-color="#18F2E8" />
+      <stop offset="45%" stop-color="#1EC8F8" />
+      <stop offset="100%" stop-color="#2986F5" />
+    </linearGradient>
+
+    
+    <filter id="logoShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#081226" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <g filter="url(#logoShadow)">
+    
+    <path d="M 290,344
+             V 164
+             C 290,134 250,122 232,146
+             L 172,216
+             L 112,146
+             C 94,122 54,134 54,164
+             V 362
+             A 27,27 0 0 0 108,362
+             V 210
+             L 172,286
+             L 236,210
+             V 344
+             C 236,368 252,382 276,382
+             H 376
+             C 424,382 454,352 454,312
+             C 454,280 434,258 402,252
+             C 428,244 446,222 446,192
+             C 446,154 416,128 370,128
+             H 308" fill="none" stroke="url(#mbExactGrad)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <line x1="356" y1="252" x2="404" y2="252" stroke="url(#mbExactGrad)" stroke-width="22" stroke-linecap="round" />
+
+    
+    <circle cx="326" cy="252" r="12.5" fill="#F98B2B" />
+  </g>
+</svg>

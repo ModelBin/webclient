@@ -1,0 +1,25 @@
+h1 {
+    color: var(--color-text);
+}
+
+.home-screen {
+    isolation: isolate;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.home-screen::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 10%;
+    left: 50%;
+    width: min(36rem, 75vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.22;
+    filter: blur(110px);
+    pointer-events: none;
+    transform: translateX(-50%);
+}

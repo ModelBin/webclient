@@ -1,0 +1,163 @@
+.navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border: var(--color-border) 2px solid;
+    border-radius: 24px;
+    margin: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    --navbar-width:850px;
+    width: var(--navbar-width);
+    margin-left: calc(50% - var(--navbar-width) / 2);
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    gap: 15px;
+    font-size: 12px;
+    margin-left: 25px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.brand.hidden {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+}
+
+.brand-text {
+    margin: 0;
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+}
+
+.nav-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--color-text);
+    height: 50px;
+    padding: 0 10px;
+    border-radius: 22px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-item img {
+    transition: transform 0.2s ease;
+}
+
+/* Unterstreichung, die beim Aktivieren von der Mitte aus einblendet */
+.nav-item::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--color-primary);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.nav-item:hover {
+    background-color: var(--color-surface-raised);
+}
+
+.nav-item:hover img {
+    transform: translateY(-2px);
+}
+
+.nav-item:active {
+    transform: scale(0.97);
+}
+
+.nav-item.active {
+    color: var(--color-primary);
+}
+
+.nav-item.active::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand,
+    .nav-item,
+    .nav-item img,
+    .nav-item::after,
+    .navbar-profile button,
+    .navbar-profile button img {
+        transition: none;
+    }
+}
+
+.nav-item .label {
+    margin: 0;
+}
+
+/* Eigene schwebende Navbar für Benachrichtigungen und Profil (oben rechts) */
+.navbar-profile {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 50px;
+    padding: 0 8px;
+    background-color: var(--color-surface);
+    border: var(--color-border) 2px solid;
+    border-radius: 24px;
+}
+
+.navbar-profile button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-profile button img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
+}
+
+.navbar-profile button:hover {
+    background-color: var(--color-surface-raised);
+}
+
+.navbar-profile button:hover img {
+    transform: translateY(-2px);
+}
+
+.navbar-profile button:active {
+    transform: scale(0.94);
+}
