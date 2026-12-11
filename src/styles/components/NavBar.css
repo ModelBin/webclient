@@ -258,3 +258,70 @@
         height: 38px;
     }
 }
+
+/* Dropdown unter dem Profil-Button (Benutzername + Abmelden) */
+.profile-menu {
+    position: fixed;
+    top: 75px;
+    right: 15px;
+    z-index: 100;
+    min-width: 180px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: var(--color-surface);
+    border: var(--color-border) 2px solid;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgb(11 18 38 / 12%);
+}
+
+.profile-menu-name {
+    margin: 0;
+    padding: 8px 12px;
+    font-weight: 500;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+}
+
+.profile-menu-role {
+    margin: 0;
+    padding: 4px 12px 8px;
+    font-size: 0.8rem;
+    color: var(--color-primary);
+}
+
+.profile-menu-item {
+    padding: 10px 12px;
+    font: inherit;
+    text-align: left;
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.profile-menu-item:hover {
+    background-color: var(--color-surface-raised);
+}
+
+.profile-menu-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+}
+
+@media (max-width: 900px) {
+    .profile-menu {
+        top: 72px;
+        right: 68px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-menu-item {
+        transition: none;
+    }
+}

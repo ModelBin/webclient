@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import '../styles/components/NavBar.css'
 import Logo from '../assets/logo/ModelBin.png'
+import { useAuth } from '../auth/AuthContext'
 
 import Cube from '../assets/icons/Cube.svg'
 import Share from '../assets/icons/Share.svg'
@@ -12,7 +13,11 @@ import Bell from '../assets/icons/Bell.svg'
 import Profile from '../assets/icons/Profile.svg'
 
 export default function NavBar() {
+    const { status, user, logout } = useAuth()
+    const navigate = useNavigate()
+
     const [menuOpen, setMenuOpen] = useState(false)
+    const [profileOpen, setProfileOpen] = useState(false)
 
     // Logo ausblenden, sobald die Seite ein Stück gescrollt wurde
     const [scrolled, setScrolled] = useState(() => window.scrollY > 10)
@@ -33,6 +38,43 @@ export default function NavBar() {
         window.addEventListener('keydown', onKeyDown)
         return () => window.removeEventListener('keydown', onKeyDown)
     }, [menuOpen])
+
+    // Profil-Menü schließen: Escape oder Klick außerhalb
+    useEffect(() => {
+        if (!profileOpen) return
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setProfileOpen(false)
+        }
+        const onPointerDown = (event: PointerEvent) => {
+            if (!(event.target instanceof Element)) return
+            if (!event.target.closest('.navbar-profile, .profile-menu')) setProfileOpen(false)
+        }
+
+        window.addEventListener('keydown', onKeyDown)
+        window.addEventListener('pointerdown', onPointerDown)
+        return () => {
+            window.removeEventListener('keydown', onKeyDown)
+            window.removeEventListener('pointerdown', onPointerDown)
+        }
+    }, [profileOpen])
+
+    async function handleLogout() {
+        setProfileOpen(false)
+        setMenuOpen(false)
+        await logout()
+        navigate('/login', { replace: true })
+    }
+
+    // Ohne Login nur das Logo anzeigen, keine Navigation
+    if (status !== 'authenticated') {
+        return (
+            <div className="brand">
+                <img src={Logo} alt="ModelBin" className="logo" />
+                <h1 className='brand-text'>ModelBin</h1>
+            </div>
+        )
+    }
 
     return (
         <>
@@ -82,10 +124,26 @@ export default function NavBar() {
                 <button className="notifications" aria-label="Benachrichtigungen">
                     <img src={Bell} alt="" />
                 </button>
-                <button className="profile" aria-label="Profil">
+                <button
+                    className="profile"
+                    aria-label="Profil"
+                    aria-haspopup="menu"
+                    aria-expanded={profileOpen}
+                    onClick={() => setProfileOpen((open) => !open)}
+                >
                     <img src={Profile} alt="" />
                 </button>
             </div>
+
+            {profileOpen && (
+                <div className="profile-menu" role="menu">
+                    <p className="profile-menu-name">{user?.username}</p>
+                    {user?.isAdmin && <p className="profile-menu-role">Administrator</p>}
+                    <button type="button" role="menuitem" className="profile-menu-item" onClick={handleLogout}>
+                        Abmelden
+                    </button>
+                </div>
+            )}
         </>
     )
 }
