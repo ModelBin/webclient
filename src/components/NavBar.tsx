@@ -69,19 +69,21 @@ export default function NavBar() {
     // Ohne Login nur das Logo anzeigen, keine Navigation
     if (status !== 'authenticated') {
         return (
-            <div className="brand">
-                <img src={Logo} alt="ModelBin" className="logo" />
-                <h1 className='brand-text'>ModelBin</h1>
-            </div>
+            <>
+                <NavLink to="/" end className="brand">
+                    <img src={Logo} alt="ModelBin" className="logo" />
+                    <h1 className='brand-text'>ModelBin</h1>
+                </NavLink>
+            </>
         )
     }
 
     return (
         <>
-            <div className={`brand${scrolled ? ' hidden' : ''}`}>
-                <img src={Logo} alt="ModelBin" className="logo" />
-                <h1 className='brand-text'>ModelBin</h1>
-            </div>
+                <NavLink to="/" end className={`brand${scrolled ? ' hidden' : ''}`}>
+                    <img src={Logo} alt="ModelBin" className="logo" />
+                    <h1 className='brand-text'>ModelBin</h1>
+                </NavLink>
             
             <div className={`navbar${menuOpen ? ' menu-open' : ''}`}>
                 <div className="nav-items" id="primary-navigation">
