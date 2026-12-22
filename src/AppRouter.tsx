@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import './styles/components/PageTransition.css'
 import RequireAuth from "./components/RequireAuth";
@@ -14,12 +15,30 @@ import Upload from "./pages/Upload";
 
 export default function AppRouter() {
     const location = useLocation()
+    const [displayLocation, setDisplayLocation] = useState(location)
+    const [isExiting, setIsExiting] = useState(false)
+
+    useEffect(() => {
+        if (location.pathname === displayLocation.pathname) return
+
+        setIsExiting(true)
+        const timeout = window.setTimeout(() => {
+            setDisplayLocation(location)
+            setIsExiting(false)
+            window.scrollTo({ top: 0 })
+        }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250)
+
+        return () => window.clearTimeout(timeout)
+    }, [location, displayLocation.pathname])
 
     return (
-        // key sorgt dafür, dass der Wrapper bei jedem Seitenwechsel neu gemountet wird
+        // key sorgt dafür, dass der neue Wrapper bei jedem Seitenwechsel neu gemountet wird
         // und die Einblend-Animation erneut abläuft
-        <div key={location.pathname} className="page-transition">
-            <Routes location={location}>
+        <div
+            key={displayLocation.pathname}
+            className={`page-transition${isExiting ? ' page-transition-exit' : ''}`}
+        >
+            <Routes location={displayLocation}>
                 {/* Nur für Nicht-Angemeldete */}
                 <Route element={<GuestOnly />}>
                     <Route path="/login" element={<Login />} />
